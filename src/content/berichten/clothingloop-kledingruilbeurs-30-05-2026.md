@@ -11,6 +11,9 @@ datumTekst: "30 mei 2026"
 tijd: "N.t.b."
 locatie: "De Heemschuur"
 subsidie: 50
+afbeelding: ../../assets/berichten/clothingloop-2026.jpg
+galerij:
+  - ../../assets/berichten/clothingloop-2026.jpg
 ---
 
 Op **30 mei 2026** vindt in **De Heemschuur in Teteringen** een **Clothingloop** plaats: een gezellige kledingruilbeurs voor vrouwen.
