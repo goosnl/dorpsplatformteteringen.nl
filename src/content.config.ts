@@ -18,6 +18,8 @@ const berichten = defineCollection({
       tijd: z.string().optional(),
       locatie: z.string().optional(),
       afbeelding: image().optional(),
+      /** Welk deel van de foto op de kaart te zien is (handig bij staande posters) */
+      uitsnede: z.enum(['boven', 'midden', 'onder']).default('midden'),
       galerij: z.array(image()).optional(),
       /** Verleend subsidiebedrag in euro's (alleen het getal, bijv. 656) */
       subsidie: z.number().nonnegative().optional(),

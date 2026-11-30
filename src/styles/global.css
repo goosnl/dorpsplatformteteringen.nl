@@ -253,4 +253,6 @@ section.geen-boven { padding-top: 0; }
 .ico-rond .icoon { width: 26px; height: 26px; }
 .leeg { color: var(--grijs); font-size: 18px; padding: 26px 28px; border: 1px dashed #cfd6cb; border-radius: var(--radius); margin: 0; }
 .galerij:has(> a:only-child) { grid-template-columns: 1fr; }
-.galerij:has(> a:only-child) img { aspect-ratio: 4 / 3; }
+.galerij:has(> a:only-child) img { aspect-ratio: auto; width: auto; max-width: 100%; max-height: 85vh; margin: 0 auto; object-fit: contain; }
+.activiteit .beeld img.uitsnede-boven { object-position: center top; }
+.activiteit .beeld img.uitsnede-onder { object-position: center bottom; }

@@ -15,7 +15,7 @@ const geweest = isGeweest(bericht);
 <article class:list={['activiteit', `kleur-${kleuren[index % 3]}`, { compact, geweest }]}>
   <a class="beeld" href={url} tabindex="-1" aria-hidden="true">
     {bericht.data.afbeelding
-      ? <Image src={bericht.data.afbeelding} alt="" widths={[400, 800]} sizes="(max-width: 620px) 86vw, 400px" />
+      ? <Image class={`uitsnede-${bericht.data.uitsnede}`} src={bericht.data.afbeelding} alt="" widths={[400, 800]} sizes="(max-width: 620px) 86vw, 400px" />
       : <Icon naam="kalender" class="beeld-icoon" />}
     <span class:list={['datum', { lang: !bericht.data.datum }]}><b>{label.groot}</b><small>{label.klein}</small></span>
   </a>

@@ -7,6 +7,10 @@ datum: 2026-08-28
 datumTekst: "28, 29 en 30 augustus 2026"
 locatie: "Willem Alexanderplein"
 subsidie: 1425
+afbeelding: ../../assets/berichten/teteringen-loopt-uit-2026-poster.jpg
+uitsnede: boven
+galerij:
+  - ../../assets/berichten/teteringen-loopt-uit-2026-poster.jpg
 ---
 
 Van **28 tot en met 30 augustus 2026** vond op het **Willem Alexanderplein** de eerste editie van **Teteringen loopt uit** plaats: een dorpsweekend voor het hele dorp.
