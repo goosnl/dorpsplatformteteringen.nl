@@ -25,6 +25,13 @@ const berichten = defineCollection({
       subsidie: z.number().nonnegative().optional(),
       /** Zet op true als er subsidie is verleend maar het bedrag (nog) niet bekend is */
       subsidieVerleend: z.boolean().optional(),
+      /** Organisator, getoond als blok 'Georganiseerd door' onderaan het bericht */
+      organisatie: z.object({
+        naam: z.string(),
+        logo: image().optional(),
+        email: z.string().email().optional(),
+        website: z.string().url().optional(),
+      }).optional(),
       downloads: z.array(z.object({ tekst: z.string(), bestand: z.string() })).optional(),
       verborgen: z.boolean().default(false),
     }),

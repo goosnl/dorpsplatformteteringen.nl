@@ -12,6 +12,10 @@ afbeelding: ../../assets/berichten/archery-tag-2026.jpg
 uitsnede: boven
 galerij:
   - ../../assets/berichten/archery-tag-2026.jpg
+organisatie:
+  naam: "Jongerenraad Teteringen (JRT)"
+  logo: ../../assets/berichten/logo-jongerenraad-teteringen.png
+  email: "jongerenraad.teteringen@gmail.com"
 ---
 
 Op **vrijdag 27 november 2026** organiseerde de **Jongerenraad Teteringen** een gezellige **sport- en spelactiviteit** voor jongeren uit het dorp: **Archery Tag**. Het evenement vond plaats in **Gemeenschapshuis ’t Web in Teteringen**.

@@ -256,3 +256,13 @@ section.geen-boven { padding-top: 0; }
 .galerij:has(> a:only-child) img { aspect-ratio: auto; width: auto; max-width: 100%; max-height: 85vh; margin: 0 auto; object-fit: contain; }
 .activiteit .beeld img.uitsnede-boven { object-position: center top; }
 .activiteit .beeld img.uitsnede-onder { object-position: center bottom; }
+
+/* ---------- Organisatie ---------- */
+.organisatie { display: flex; align-items: center; gap: 22px; margin-top: 36px; padding: 22px 26px; border: 1px solid var(--lijn); border-radius: var(--radius); background: var(--vlak); }
+.organisatie img { width: 120px; height: 120px; object-fit: contain; flex: none; }
+.organisatie > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.organisatie .eyebrow { margin: 0; }
+.organisatie strong { font-family: var(--kop); font-size: 20px; }
+.organisatie a { display: inline-flex; align-items: center; gap: 7px; color: var(--groen-2); text-decoration: none; word-break: break-all; }
+.organisatie a:hover { text-decoration: underline; }
+@media (max-width: 620px) { .organisatie { flex-direction: column; align-items: flex-start; } .organisatie img { width: 96px; height: 96px; } }

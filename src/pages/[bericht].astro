@@ -47,6 +47,17 @@ const beschrijving = d.samenvatting.split(/\n\s*\n/)[0];
           ))}
         </div>
       )}
+      {d.organisatie && (
+        <aside class="organisatie">
+          {d.organisatie.logo && <Image src={d.organisatie.logo} alt={`Logo ${d.organisatie.naam}`} width={120} densities={[1, 2]} />}
+          <div>
+            <span class="eyebrow">Georganiseerd door</span>
+            <strong>{d.organisatie.naam}</strong>
+            {d.organisatie.email && <a href={`mailto:${d.organisatie.email}`}><Icon naam="mail" /> {d.organisatie.email}</a>}
+            {d.organisatie.website && <a href={d.organisatie.website} rel="noopener"><Icon naam="extern" /> {d.organisatie.website.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>}
+          </div>
+        </aside>
+      )}
     </div>
   </article>
 </Basis>

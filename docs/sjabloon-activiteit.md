@@ -16,6 +16,12 @@ subsidie: 100                # verleend subsidiebedrag in euro's (alleen het get
 # afbeelding: ../../assets/berichten/mijn-foto.jpg   # optioneel: foto bovenaan de kaart
 # galerij:                                           # optioneel: foto's onder het bericht
 #   - ../../assets/berichten/mijn-foto.jpg
+# uitsnede: boven                                   # optioneel: welk deel van de foto op de kaart staat (boven/midden/onder)
+# organisatie:                                       # optioneel: blok 'Georganiseerd door' onderaan het bericht
+#   naam: "Naam van de organisatie"
+#   logo: ../../assets/berichten/logo-organisatie.png
+#   email: "info@voorbeeld.nl"
+#   website: "https://voorbeeld.nl"
 # verborgen: true                                    # optioneel: tijdelijk niet tonen
 ---
 
