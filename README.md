@@ -25,6 +25,10 @@ Alle berichten (activiteiten en subsidieberichten) staan als losse bestanden in
 
 Een foto toevoegen: upload die eerst naar `src/assets/berichten/` en verwijs ernaar met `afbeelding:` (zie het sjabloon). De site maakt er automatisch kleine, snelle versies van.
 
+**Subsidie:** vul bij `subsidie:` het verleende bedrag in (alleen het getal, bijvoorbeeld `656`). Op de kaart verschijnt dan het label "Subsidie verleend: € 656".
+
+**Indeling:** op de pagina Activiteiten staan bovenaan de **komende activiteiten**. Activiteiten waarvan de datum voorbij is, verschuiven vanzelf naar de sectie **Gesubsidieerde activiteiten**.
+
 **Volgorde op de site:** komende activiteiten eerst (de eerstvolgende vooraan), dan activiteiten zonder vaste datum, dan activiteiten die al geweest zijn. Elke nacht wordt de site opnieuw gebouwd, zodat dit vanzelf klopt. Staat er een activiteit binnenkort op de agenda, dan verschijnt die ook als label op de grote foto bovenaan de homepage.
 
 ### Vaste pagina's
@@ -147,7 +151,7 @@ Dit vraagt een gratis Let's Encrypt-certificaat aan, zet HTTP om naar HTTPS en `
 - **Geen WordPress, geen database, geen beheerderslogin.** Er is niets om in te breken zoals bij de oude site.
 - **Alleen `contact.php` wordt als PHP uitgevoerd.** Elk ander `.php`-bestand geeft een 404, ook als het er ooit op zou komen.
 - **Inhoud gecontroleerd**: alle tekst is uit de oude site overgenomen zonder code. Het nepbericht *"Hacked by CoupDeGrace"* is niet meegenomen; dat adres geeft nu `410 Gone`. Afbeeldingen zijn opnieuw opgeslagen, zodat er geen verborgen data mee kon komen.
-- **Oude WordPress-adressen** (`/wp-admin`, `/wp-login.php`, `/xmlrpc.php` en dergelijke) geven `410 Gone`. De oude PDF-links worden doorgestuurd naar `/media/`. Alle oude pagina-adressen (zoals `/dorpsmaaltijd-2026.htm`) werken nog.
+- **Oude WordPress-adressen** (`/wp-admin`, `/wp-login.php`, `/xmlrpc.php` en dergelijke) geven `410 Gone`. De oude PDF-links worden doorgestuurd naar `/media/`. Alle oude pagina-adressen (zoals `/koningsdag-27-04-2026-teteringen.htm`) werken nog.
 - **Beveiligingsheaders**: een strenge Content-Security-Policy (alleen eigen bestanden, geen externe scripts of lettertypes), plus X-Frame-Options, nosniff en HSTS.
 - **Privacy (AVG)**: geen cookies, geen Google Fonts, geen reCAPTCHA en geen tracking. Lettertypes staan op de eigen server.
 - **Contactformulier**, spambeveiliging in lagen:

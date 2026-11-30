@@ -1,15 +1,15 @@
 ---
-titel: "Dorpsweekend Teteringen"
+titel: "Teteringen loopt uit"
 categorie: agenda
 gepubliceerd: 2026-11-30
-samenvatting: "Van 28 tot en met 30 augustus 2026 vond op het Willem Alexanderplein het eerste Dorpsweekend Teteringen plaats: een kleinschalige, gezinsgerichte kermis met activiteiten op het gebied van sport, cultuur, jeugd en horeca."
+samenvatting: "Van 28 tot en met 30 augustus 2026 vond op het Willem Alexanderplein de eerste editie van Teteringen loopt uit plaats: een dorpsweekend met een kleinschalige, gezinsgerichte kermis met activiteiten op het gebied van sport, cultuur, jeugd en horeca."
 datum: 2026-08-28
 datumTekst: "28, 29 en 30 augustus 2026"
 locatie: "Willem Alexanderplein"
-subsidieVerleend: true
+subsidie: 1425
 ---
 
-Van **28 tot en met 30 augustus 2026** vond op het **Willem Alexanderplein** de eerste editie van het **Dorpsweekend Teteringen** plaats.
+Van **28 tot en met 30 augustus 2026** vond op het **Willem Alexanderplein** de eerste editie van **Teteringen loopt uit** plaats: een dorpsweekend voor het hele dorp.
 
 De gemeente Breda benaderde de Dorpsraad Teteringen om in Teteringen een kleinschalige, gezinsgerichte kermis te organiseren. Vanuit het dorp leefde de wens om de kermis niet als losstaand evenement te zien, maar als onderdeel van een breder dorpsweekend waarin ontmoeting, verbinding en lokale initiatieven centraal staan.
 
@@ -25,4 +25,4 @@ Daarom werd de kermis verrijkt met activiteiten op het gebied van sport, cultuur
 
 Het weekend is bedoeld als jaarlijks terugkerend evenement.
 
-*Voor deze activiteit is subsidie verstrekt.*
+*Voor deze activiteit is een subsidie van € 1.425 verstrekt.*

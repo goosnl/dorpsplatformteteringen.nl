@@ -12,6 +12,7 @@ datum: 2026-12-31            # echte datum (JJJJ-MM-DD); weglaten als die nog ni
 datumTekst: "31 december 2026"
 tijd: "20:00 - 23:00"
 locatie: "Gemeenschapshuis ’t Web"
+subsidie: 100                # verleend subsidiebedrag in euro's (alleen het getal); weglaten als er geen subsidie is
 # afbeelding: ../../assets/berichten/mijn-foto.jpg   # optioneel: foto bovenaan de kaart
 # galerij:                                           # optioneel: foto's onder het bericht
 #   - ../../assets/berichten/mijn-foto.jpg
