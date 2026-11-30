@@ -42,7 +42,7 @@ const beschrijving = d.samenvatting.split(/\n\s*\n/)[0];
         <div class="galerij">
           {d.galerij.map((foto) => (
             <a href={foto.src} target="_blank" rel="noopener">
-              <Image src={foto} alt="" widths={[400, 800]} sizes="(max-width: 700px) 100vw, 400px" />
+              <Image src={foto} alt="" widths={[400, 800, 1600]} sizes={d.galerij.length === 1 ? "(max-width: 900px) 100vw, 820px" : "(max-width: 700px) 100vw, 400px"} />
             </a>
           ))}
         </div>

@@ -252,3 +252,5 @@ section.geen-boven { padding-top: 0; }
 .ico-rond { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px; background: var(--groen); color: #fff; }
 .ico-rond .icoon { width: 26px; height: 26px; }
 .leeg { color: var(--grijs); font-size: 18px; padding: 26px 28px; border: 1px dashed #cfd6cb; border-radius: var(--radius); margin: 0; }
+.galerij:has(> a:only-child) { grid-template-columns: 1fr; }
+.galerij:has(> a:only-child) img { aspect-ratio: 4 / 3; }

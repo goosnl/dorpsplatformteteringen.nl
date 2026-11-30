@@ -8,6 +8,9 @@ datumTekst: "zondag 22 november 2026"
 tijd: "13:00 - 16:00"
 locatie: "Gemeenschapshuis ’t Web"
 subsidie: 615
+afbeelding: ../../assets/berichten/sinterklaasfestival-2026.jpg
+galerij:
+  - ../../assets/berichten/sinterklaasfestival-2026.jpg
 ---
 
 Op **zondag 22 november 2026** kreeg de intocht van Sinterklaas in Teteringen een nieuw en modern jasje: een **Sinterklaasfestival** in **Gemeenschapshuis ’t Web**, waar kinderen samen met hun ouders konden genieten van een gezellige middag rond Sinterklaas, in Spaanse sferen.
