@@ -9,6 +9,7 @@ samenvatting: |-
 datumTekst: "2026"
 tijd: "N.t.b."
 locatie: "Gemeenschapshuis ’t Web"
+subsidie: 100
 ---
 
 De **Jeugdraad Teteringen** organiseert in 2026 twee keer een gezellige **sport- en spelactiviteit** voor jongeren uit het dorp. Het evenement vindt plaats in **Gemeenschapshuis ’t Web in Teteringen**.

@@ -10,6 +10,7 @@ datum: 2026-04-27
 datumTekst: "maandag 27 april 2026"
 tijd: "10:00 - 13:00 uur"
 locatie: "Willem Alexanderplein in Teteringen"
+subsidie: 656
 ---
 
 Op **maandag 27 april 2026** vieren we Koningsdag op het **Willem Alexanderplein in Teteringen**. Van **10:00 tot 13:00 uur** is er van alles te beleven voor jong en oud.

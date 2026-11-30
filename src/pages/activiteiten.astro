@@ -2,14 +2,36 @@
 import Basis from '../layouts/Basis.astro';
 import PaginaKop from '../components/PaginaKop.astro';
 import ActiviteitKaart from '../components/ActiviteitKaart.astro';
+import Icon from '../components/Icon.astro';
 import { getActiviteiten } from '../lib/berichten';
-const { lijst } = await getActiviteiten();
+const { komend, geweest } = await getActiviteiten();
 ---
 <Basis titel="Activiteiten">
   <PaginaKop eyebrow="Kalender" titel="Activiteiten in Teteringen" />
-  <section>
-    <div class="wrap raster">
-      {lijst.map((b, i) => <ActiviteitKaart bericht={b} index={i} />)}
+
+  <section aria-labelledby="komend-titel">
+    <div class="wrap">
+      <h2 id="komend-titel" class="sectie-titel">Komende activiteiten</h2>
+      {komend.length > 0
+        ? <div class="raster">{komend.map((b, i) => <ActiviteitKaart bericht={b} index={i} />)}</div>
+        : <p class="leeg">Er staan op dit moment geen nieuwe activiteiten gepland.</p>}
     </div>
   </section>
+
+  {geweest.length > 0 && (
+    <section class="vlak" id="gesubsidieerd" aria-labelledby="gesubsidieerd-titel">
+      <div class="wrap">
+        <div class="sectie-intro">
+          <span class="ico-rond"><Icon naam="vinkje" /></span>
+          <div>
+            <h2 id="gesubsidieerd-titel">Gesubsidieerde activiteiten</h2>
+            <p>Bij deze activiteiten heeft het dorpsplatform positief geadviseerd en heeft de gemeente Breda subsidie verleend.</p>
+          </div>
+        </div>
+        <div class="raster">
+          {geweest.map((b, i) => <ActiviteitKaart bericht={b} index={i} />)}
+        </div>
+      </div>
+    </section>
+  )}
 </Basis>

@@ -25,7 +25,22 @@ export async function getActiviteiten() {
     .sort((a, b) => b.data.gepubliceerd.getTime() - a.data.gepubliceerd.getTime());
   const geweest = alle.filter((b) => b.data.datum && b.data.datum.getTime() < nu)
     .sort((a, b) => b.data.datum!.getTime() - a.data.datum!.getTime());
-  return { lijst: [...komend, ...zonderDatum, ...geweest], eerstvolgende: komend[0] };
+  const nogTeGaan = [...komend, ...zonderDatum];
+  // Carrousel op de homepage: komende activiteiten; zijn dat er weinig, dan aangevuld met de meest recente
+  const MIN_CARROUSEL = 4;
+  const carrousel = [...nogTeGaan, ...geweest.slice(0, Math.max(0, MIN_CARROUSEL - nogTeGaan.length))];
+  return { komend: nogTeGaan, geweest, carrousel, eerstvolgende: komend[0] };
+}
+
+export const isGeweest = (b: Bericht) => !!b.data.datum && b.data.datum.getTime() < vandaag().getTime();
+
+const euro = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+
+/** Tekst voor het subsidielabel, of undefined als er geen subsidie bekend is */
+export function subsidieLabel(b: Bericht) {
+  if (b.data.subsidie !== undefined) return `Subsidie verleend: ${euro.format(b.data.subsidie)}`;
+  if (b.data.subsidieVerleend) return 'Subsidie verleend';
+  return undefined;
 }
 
 export async function getSubsidieBerichten() {

@@ -7,7 +7,7 @@ import hero from '../assets/hero.jpg';
 import kaart from '../assets/kaart-breda-teteringen.png';
 import { getActiviteiten, getSubsidieBerichten, berichtUrl, datumLabel } from '../lib/berichten';
 
-const { lijst: activiteiten, eerstvolgende } = await getActiviteiten();
+const { carrousel: activiteiten, eerstvolgende } = await getActiviteiten();
 const subsidies = await getSubsidieBerichten();
 const volgende = eerstvolgende ? datumLabel(eerstvolgende) : undefined;
 

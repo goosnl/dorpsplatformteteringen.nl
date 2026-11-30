@@ -10,6 +10,7 @@ datum: 2026-05-30
 datumTekst: "30 mei 2026"
 tijd: "N.t.b."
 locatie: "De Heemschuur"
+subsidie: 50
 ---
 
 Op **30 mei 2026** vindt in **De Heemschuur in Teteringen** een **Clothingloop** plaats: een gezellige kledingruilbeurs voor vrouwen.

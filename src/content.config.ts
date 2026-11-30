@@ -19,6 +19,10 @@ const berichten = defineCollection({
       locatie: z.string().optional(),
       afbeelding: image().optional(),
       galerij: z.array(image()).optional(),
+      /** Verleend subsidiebedrag in euro's (alleen het getal, bijv. 656) */
+      subsidie: z.number().nonnegative().optional(),
+      /** Zet op true als er subsidie is verleend maar het bedrag (nog) niet bekend is */
+      subsidieVerleend: z.boolean().optional(),
       downloads: z.array(z.object({ tekst: z.string(), bestand: z.string() })).optional(),
       verborgen: z.boolean().default(false),
     }),
