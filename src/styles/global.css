@@ -266,3 +266,5 @@ section.geen-boven { padding-top: 0; }
 .organisatie a { display: inline-flex; align-items: center; gap: 7px; color: var(--groen-2); text-decoration: none; word-break: break-all; }
 .organisatie a:hover { text-decoration: underline; }
 @media (max-width: 620px) { .organisatie { flex-direction: column; align-items: flex-start; } .organisatie img { width: 96px; height: 96px; } }
+.tekst a { color: var(--groen-2); text-decoration-color: var(--lime); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.tekst a:hover { color: var(--groen); }
