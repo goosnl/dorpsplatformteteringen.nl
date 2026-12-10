@@ -268,3 +268,27 @@ section.geen-boven { padding-top: 0; }
 @media (max-width: 620px) { .organisatie { flex-direction: column; align-items: flex-start; } .organisatie img { width: 96px; height: 96px; } }
 .tekst a { color: var(--groen-2); text-decoration-color: var(--lime); text-underline-offset: 3px; text-decoration-thickness: 2px; }
 .tekst a:hover { color: var(--groen); }
+
+/* ---------- Agenda / vergaderingen ---------- */
+.kop-intro { margin: 18px 0 0; max-width: 46em; font-size: 18px; color: #dfe8d8; }
+.vergaderingen { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.vergadering { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; padding: 18px 22px; border: 1px solid var(--lijn); border-radius: var(--radius); background: #fff; }
+.vergadering .datum { min-width: 66px; padding: 10px 12px; text-align: center; border-radius: 14px; background: var(--groen); color: #fff; line-height: 1.1; }
+.vergadering .datum b { display: block; font-family: var(--kop); font-size: 26px; }
+.vergadering .datum small { text-transform: uppercase; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; }
+.vergadering .info strong { display: block; font-family: var(--kop); font-size: 19px; margin-bottom: 2px; }
+.vergadering .info strong::first-letter { text-transform: uppercase; }
+.vergadering .meta { margin: 0; }
+.vergadering .opmerking { margin: 6px 0 0; color: var(--grijs); font-size: 15px; }
+.vergadering .status { font-size: 14px; font-weight: 600; color: var(--grijs); }
+.vergadering.geweest { opacity: 0.6; }
+.vergadering.geweest .datum, .vergadering.geannuleerd .datum { background: #c9d1c5; color: var(--tekst); }
+.vergadering.geannuleerd .info strong { text-decoration: line-through; }
+.velden select { width: 100%; font: inherit; font-size: 16px; padding: 13px 16px; border: 1px solid #cfd6cb; border-radius: 12px; background: #fff; color: var(--tekst); }
+.velden select:focus { outline: none; border-color: var(--groen-2); box-shadow: 0 0 0 4px rgba(53, 107, 39, 0.15); }
+#aanmelden { scroll-margin-top: 80px; }
+@media (max-width: 620px) {
+  .vergadering { grid-template-columns: auto 1fr; gap: 14px 16px; padding: 16px; }
+  .vergadering .actie { grid-column: 1 / -1; }
+  .vergadering .actie .knop { width: 100%; }
+}

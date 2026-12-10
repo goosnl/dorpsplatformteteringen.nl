@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const berichten = defineCollection({
@@ -37,4 +37,14 @@ const berichten = defineCollection({
     }),
 });
 
-export const collections = { berichten };
+const vergaderingen = defineCollection({
+  loader: file('./src/content/vergaderingen.yaml'),
+  schema: z.object({
+    tijd: z.string().optional(),
+    locatie: z.string(),
+    opmerking: z.string().optional(),
+    geannuleerd: z.boolean().default(false),
+  }),
+});
+
+export const collections = { berichten, vergaderingen };

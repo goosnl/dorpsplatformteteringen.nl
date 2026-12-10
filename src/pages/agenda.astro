@@ -1,0 +1,82 @@
+---
+import Basis from '../layouts/Basis.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import Icon from '../components/Icon.astro';
+import { getVergaderingen } from '../lib/vergaderingen';
+
+const { alle, aanmeldbaar } = await getVergaderingen();
+const jaren = [...new Set(alle.map((v) => v.datum.getFullYear()))];
+const jaarTekst = jaren.length ? jaren.join(' en ') : '2027';
+---
+<Basis titel="Agenda" beschrijving="De vergaderingen van het dorpsplatform Teteringen zijn openbaar. Bekijk de vergaderdata en meld je aan om een vergadering bij te wonen.">
+  <PaginaKop eyebrow="Agenda" titel="Vergaderingen van het dorpsplatform">
+    <p class="kop-intro">De vergaderingen van het dorpsplatform zijn openbaar. Iedereen is van harte welkom om een vergadering bij te wonen. Meld je wel even vooraf aan via het formulier op deze pagina, dan weten we op hoeveel mensen we kunnen rekenen.</p>
+  </PaginaKop>
+
+  <section aria-labelledby="data-titel">
+    <div class="wrap smal">
+      <h2 id="data-titel" class="sectie-titel">Vergaderdata {jaarTekst}</h2>
+      {alle.length === 0
+        ? <p class="leeg">De vergaderdata voor 2027 volgen binnenkort.</p>
+        : (
+          <ol class="vergaderingen">
+            {alle.map((v) => (
+              <li class:list={['vergadering', { geweest: v.geweest, geannuleerd: v.geannuleerd }]}>
+                <span class="datum"><b>{v.kort.groot}</b><small>{v.kort.klein}</small></span>
+                <div class="info">
+                  <strong>{v.datumTekst}</strong>
+                  <ul class="meta">
+                    {v.tijd && <li><Icon naam="klok" />{v.tijd}</li>}
+                    <li><Icon naam="locatie" />{v.locatie}</li>
+                  </ul>
+                  {v.opmerking && <p class="opmerking">{v.opmerking}</p>}
+                </div>
+                <div class="actie">
+                  {v.geannuleerd
+                    ? <span class="status">Gaat niet door</span>
+                    : v.geweest
+                      ? <span class="status">Geweest</span>
+                      : <a class="knop klein" href="#aanmelden" data-vergadering={v.datumTekst}>Aanmelden <Icon naam="pijlRechts" /></a>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        )}
+    </div>
+  </section>
+
+  {aanmeldbaar.length > 0 && (
+    <section class="vlak" id="aanmelden" aria-labelledby="aanmelden-titel">
+      <div class="wrap smal">
+        <h2 id="aanmelden-titel" class="sectie-titel">Aanmelden voor een vergadering</h2>
+        <form class="formulier" data-formulier="aanmelding" method="post" action="/contact.php" novalidate>
+          <input type="hidden" name="soort" value="aanmelding" />
+          <div class="velden">
+            <label><span class="sr">Naam</span>
+              <input name="naam" type="text" placeholder="Uw naam*" autocomplete="name" required maxlength="100" /></label>
+            <label><span class="sr">E-mailadres</span>
+              <input name="email" type="email" placeholder="E-mailadres*" autocomplete="email" required maxlength="150" /></label>
+            <label><span class="sr">Vergadering</span>
+              <select name="vergadering" required>
+                <option value="">Kies een vergadering*</option>
+                {aanmeldbaar.map((v) => <option value={v.datumTekst}>{v.datumTekst}{v.tijd ? ` (${v.tijd})` : ''}</option>)}
+              </select></label>
+            <label><span class="sr">Aantal personen</span>
+              <select name="aantal">
+                {[1, 2, 3, 4, 5].map((n) => <option value={n}>{n === 1 ? '1 persoon' : `${n} personen`}</option>)}
+              </select></label>
+            <label class="breed"><span class="sr">Opmerking</span>
+              <textarea name="bericht" rows="4" placeholder="Wil je iets inbrengen of heb je een vraag? (optioneel)" maxlength="2000"></textarea></label>
+            <div class="hp" aria-hidden="true">
+              <label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+            </div>
+            <input type="hidden" name="token" value="" />
+          </div>
+          <button class="knop vol" type="submit">Aanmelden</button>
+          <p class="formulier-status" role="status" aria-live="polite"></p>
+          <noscript><p class="formulier-status fout">Aanmelden kan ook via <a href="mailto:info@dorpsplatformteteringen.nl">info@dorpsplatformteteringen.nl</a>.</p></noscript>
+        </form>
+      </div>
+    </section>
+  )}
+</Basis>

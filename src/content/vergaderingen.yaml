@@ -1,0 +1,21 @@
+# Vergaderingen van het dorpsplatform (openbaar).
+# Eén regel per vergadering: de datum (JJJJ-MM-DD) is de sleutel.
+#
+# Voorbeeld:
+# "2027-01-14":
+#   tijd: "19:30 - 21:30"
+#   locatie: "Gemeenschapshuis ’t Web"
+#   opmerking: "Optioneel, bijv. 'Inclusief bespreking subsidieaanvragen'"
+#   geannuleerd: true        # optioneel: vergadering gaat niet door
+"2027-03-10":
+  locatie: "’t Web, Zuringveld, Teteringen"
+"2027-04-14":
+  locatie: "’t Web, Zuringveld, Teteringen"
+"2027-06-16":
+  locatie: "’t Web, Zuringveld, Teteringen"
+"2027-09-08":
+  locatie: "’t Web, Zuringveld, Teteringen"
+"2027-11-03":
+  locatie: "’t Web, Zuringveld, Teteringen"
+"2027-12-15":
+  locatie: "’t Web, Zuringveld, Teteringen"

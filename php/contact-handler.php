@@ -212,8 +212,22 @@ $email = veld('email', 150);
 $telefoon = veld('telefoon', 30);
 $onderwerp = veld('onderwerp', 150);
 $bericht = veld('bericht', 5000, true);
+$soort = ($_POST['soort'] ?? '') === 'aanmelding' ? 'aanmelding' : 'contact';
+// Aanmelding voor een vergadering: datum als tekst (bijv. "woensdag 10 maart 2027") en aantal personen
+$vergadering = veld('vergadering', 60);
+$aantal = (int)($_POST['aantal'] ?? 1);
 
-if ($naam === '' || $email === '' || $bericht === '') {
+if ($soort === 'aanmelding') {
+    if ($naam === '' || $email === '' || $vergadering === '') {
+        fout(422, 'Vul je naam en e-mailadres in en kies een vergadering.');
+    }
+    if (!preg_match('/^[a-z]+dag \d{1,2} [a-z]+ \d{4}$/', $vergadering)) {
+        fout(422, 'Kies een vergadering uit de lijst.');
+    }
+    if ($aantal < 1 || $aantal > 5) {
+        fout(422, 'Kies het aantal personen (1 tot en met 5).');
+    }
+} elseif ($naam === '' || $email === '' || $bericht === '') {
     fout(422, 'Vul je naam, e-mailadres en bericht in.');
 }
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -239,15 +253,28 @@ if (!binnenLimiet($ip, $geheim, $dataMap)) {
 }
 
 // 5. Versturen
+$nu = (new DateTimeImmutable('now', new DateTimeZone('Europe/Amsterdam')))->format('d-m-Y H:i');
+if ($soort === 'aanmelding') {
+    $tekst = "Nieuwe aanmelding voor een vergadering van het dorpsplatform\n\n"
+        . "Vergadering: {$vergadering}\n"
+        . "Naam:        {$naam}\n"
+        . "E-mail:      {$email}\n"
+        . "Personen:    {$aantal}\n"
+        . "Aangemeld:   {$nu}\n\n"
+        . ($bericht !== '' ? "Opmerking:\n{$bericht}\n\n" : '')
+        . "-- \nJe kunt direct op deze e-mail antwoorden; je antwoord gaat naar {$email}.\n";
+    $titel = "Aanmelding vergadering {$vergadering}: {$naam}" . ($aantal > 1 ? " ({$aantal} personen)" : '');
+} else {
 $tekst = "Nieuw bericht via het contactformulier op dorpsplatformteteringen.nl\n\n"
     . "Naam:      {$naam}\n"
     . "E-mail:    {$email}\n"
     . 'Telefoon:  ' . ($telefoon !== '' ? $telefoon : '-') . "\n"
     . 'Onderwerp: ' . ($onderwerp !== '' ? $onderwerp : '-') . "\n"
-    . 'Datum:     ' . (new DateTimeImmutable('now', new DateTimeZone('Europe/Amsterdam')))->format('d-m-Y H:i') . "\n\n"
+    . "Datum:     {$nu}\n\n"
     . "Bericht:\n{$bericht}\n\n"
     . "-- \nJe kunt direct op deze e-mail antwoorden; je antwoord gaat naar {$email}.\n";
 $titel = 'Contactformulier: ' . ($onderwerp !== '' ? $onderwerp : 'nieuw bericht van ' . $naam);
+}
 
 if (!empty($cfg['test_modus'])) {
     file_put_contents($dataMap . '/test-mails.log', "=== {$titel}\n{$tekst}\n", FILE_APPEND | LOCK_EX);

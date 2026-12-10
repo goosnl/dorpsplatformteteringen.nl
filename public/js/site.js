@@ -1,4 +1,4 @@
-// Dorpsplatform Teteringen – kleine scripts voor menu, carrousel en contactformulier.
+// Dorpsplatform Teteringen – kleine scripts voor menu, carrousel en formulieren.
 (function () {
   'use strict';
 
@@ -93,18 +93,31 @@
     herstart();
   }
 
-  // ---------- Contactformulier ----------
-  function formulier() {
-    var form = document.getElementById('contactformulier');
-    if (!form) return;
+  // ---------- Formulieren (contact en aanmelden vergadering) ----------
+  function formulieren() {
+    document.querySelectorAll('form[data-formulier]').forEach(formulier);
+
+    // Knop 'Aanmelden' bij een vergadering kiest die vergadering alvast in het formulier
+    document.querySelectorAll('[data-vergadering]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var select = document.querySelector('select[name="vergadering"]');
+        if (select) select.value = a.getAttribute('data-vergadering');
+        setTimeout(function () { var n = document.querySelector('form[data-formulier="aanmelding"] input[name="naam"]'); if (n) n.focus({ preventScroll: true }); }, 400);
+      });
+    });
+  }
+
+  function formulier(form) {
+    var soort = form.getAttribute('data-formulier');
     var status = form.querySelector('.formulier-status');
     var knop = form.querySelector('button[type="submit"]');
     var tokenVeld = form.querySelector('input[name="token"]');
     var foutMail = 'Er ging iets mis bij het versturen. Probeer het later opnieuw of mail naar info@dorpsplatformteteringen.nl.';
+    var gelukt = soort === 'aanmelding' ? 'Bedankt! Je aanmelding is verstuurd.' : 'Bedankt! Je bericht is verstuurd.';
 
-    function meld(tekst, soort) {
+    function meld(tekst, klasse) {
       status.textContent = tekst;
-      status.className = 'formulier-status ' + (soort || '');
+      status.className = 'formulier-status ' + (klasse || '');
     }
     function haalToken() {
       return fetch('/contact.php?token=1', { credentials: 'same-origin', cache: 'no-store' })
@@ -118,8 +131,9 @@
       e.preventDefault();
       var naam = form.naam.value.trim();
       var email = form.email.value.trim();
-      var bericht = form.bericht.value.trim();
-      if (!naam || !email || !bericht) { meld('Vul je naam, e-mailadres en bericht in.', 'fout'); return; }
+      if (!naam || !email) { meld('Vul je naam en e-mailadres in.', 'fout'); return; }
+      if (soort === 'contact' && !form.bericht.value.trim()) { meld('Vul je naam, e-mailadres en bericht in.', 'fout'); return; }
+      if (soort === 'aanmelding' && !form.vergadering.value) { meld('Kies een vergadering.', 'fout'); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { meld('Controleer je e-mailadres.', 'fout'); return; }
 
       knop.disabled = true;
@@ -127,19 +141,15 @@
       fetch('/contact.php', { method: 'POST', body: new FormData(form), credentials: 'same-origin', headers: { Accept: 'application/json' } })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (j) {
-          if (j.ok) {
-            form.reset();
-            meld('Bedankt! Je bericht is verstuurd.', 'ok');
-          } else {
-            meld(j.melding || foutMail, 'fout');
-          }
+          if (j.ok) { form.reset(); meld(gelukt, 'ok'); }
+          else { meld(j.melding || foutMail, 'fout'); }
         })
         .catch(function () { meld(foutMail, 'fout'); })
         .then(function () { knop.disabled = false; haalToken(); });
     });
   }
 
-  function start() { menu(); carrousel(); formulier(); }
+  function start() { menu(); carrousel(); formulieren(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
